@@ -2,8 +2,53 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Yiğit Aslantaş</title>
+<meta name="description" content="Yiğit Aslantaş — Software Developer">
+<meta name="theme-color" content="#0F0C29">
+<style>
+  html, body { margin: 0; min-height: 100%; }
+  body { background: #0F0C29; color: #E6EDF5; }
+
+  /* Arka plan: Yıldızlı Gece Yarısı (H4) — Gece Yarısı gradyanı, 40 sn'lik renk döngüsü + parıldayan yıldızlar */
+  .bg { position: fixed; inset: 0; z-index: -2; background: linear-gradient(135deg, #0F0C29, #302B63, #24243E); animation: bg-hue 40s linear infinite; }
+  @keyframes bg-hue { to { filter: hue-rotate(360deg); } }
+  #stars { position: fixed; inset: 0; z-index: -1; width: 100%; height: 100%; display: block; pointer-events: none; }
+  @media (prefers-reduced-motion: reduce) { .bg { animation: none; } }
+</style>
 </head>
-<body></body>
+<body>
+  <div class="bg" aria-hidden="true"></div>
+  <canvas id="stars" aria-hidden="true"></canvas>
+
+<script>
+(function () {
+  var cv = document.getElementById("stars"), x = cv.getContext("2d"), stars = [], W = 0, H = 0;
+  var dpr = Math.min(2, window.devicePixelRatio || 1);
+  var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function resize() {
+    W = window.innerWidth; H = window.innerHeight;
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); x.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var n = Math.round(W * H / 4500); // ekran büyüklüğüne göre yıldız sayısı
+    stars = [];
+    for (var i = 0; i < n; i++) stars.push({ x: Math.random(), y: Math.random(), p: Math.random() * 6.283, v: 0.5 + Math.random() * 1.5, r: Math.random() < 0.1 ? 2 : 1.2 });
+    draw(3);
+  }
+  function draw(t) {
+    x.clearRect(0, 0, W, H);
+    for (var i = 0; i < stars.length; i++) {
+      var s = stars[i];
+      x.fillStyle = "rgba(255,255,255," + (0.2 + 0.65 * Math.abs(Math.sin(t * s.v + s.p))) + ")";
+      x.fillRect(s.x * W, s.y * H, s.r, s.r);
+    }
+  }
+  function loop(now) { if (!document.hidden) draw(now / 1000); requestAnimationFrame(loop); }
+
+  window.addEventListener("resize", resize);
+  resize();
+  if (!reduce) requestAnimationFrame(loop);
+})();
+</script>
+</body>
 </html>
