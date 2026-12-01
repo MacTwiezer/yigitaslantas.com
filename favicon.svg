@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#302B63"/><stop offset="1" stop-color="#0F0C29"/></linearGradient>
+    <linearGradient id="t" x1="0" x2="1"><stop offset="0" stop-color="#C4B5FD"/><stop offset=".5" stop-color="#22D3EE"/><stop offset="1" stop-color="#F0ABFC"/></linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#g)"/>
+  <rect x="1" y="1" width="62" height="62" rx="13" fill="none" stroke="#A78BFA" stroke-opacity=".5" stroke-width="2"/>
+  <text x="32" y="42" text-anchor="middle" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-weight="700" font-size="28" fill="url(#t)" letter-spacing="-1">YA</text>
+</svg>
