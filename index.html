@@ -31,6 +31,39 @@
   @keyframes up { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
   @media (prefers-reduced-motion: reduce) { .hero .ch, .hero .late { animation: none; } }
 
+  /* ===== Menü: Küçülen Bar (M16) — büyük başlar, kaydırınca küçülüp cam olur ===== */
+  html { scroll-behavior: smooth; }
+  .nav { position: fixed; top: 0; left: 0; right: 0; z-index: 50; }
+  .nav .bar { position: relative; display: flex; justify-content: space-between; align-items: center; gap: 16px;
+    padding: 30px max(20px, 5vw, env(safe-area-inset-right, 0px)) 30px max(20px, 5vw, env(safe-area-inset-left, 0px));
+    padding-top: calc(30px + env(safe-area-inset-top, 0px));
+    transition: padding .35s, background-color .35s, border-color .35s; border-bottom: 1px solid transparent; }
+  .nav a { color: #FFFFFF; text-decoration: none; }
+  .nav a:focus-visible, .nav button:focus-visible { outline: 2px solid #22D3EE; outline-offset: 3px; border-radius: 6px; }
+  .nav .logo { display: grid; }
+  .nav .logo b { font: 700 26px "Space Grotesk", "Segoe UI", system-ui, sans-serif; letter-spacing: -.02em; transition: font-size .35s; }
+  .nav .logo span { font-weight: 500; font-size: 13px; color: #A5B4CB; max-height: 20px; overflow: hidden; transition: max-height .35s, opacity .35s; }
+  .nav .links { display: flex; gap: 30px; font-weight: 500; font-size: 16px; transition: font-size .35s; }
+  .nav .links a { opacity: .75; transition: opacity .2s; }
+  .nav .links a:hover, .nav .links a.on { opacity: 1; }
+  .nav .burger { display: none; width: 42px; height: 42px; border-radius: 12px; border: 1px solid rgba(255,255,255,.22); background: rgba(10,8,30,.5); color: #FFFFFF; place-items: center; cursor: pointer; padding: 0; }
+  .nav .burger i, .nav .burger i::before, .nav .burger i::after { display: block; width: 18px; height: 2px; background: currentColor; border-radius: 2px; transition: transform .25s, background-color .25s; }
+  .nav .burger i { position: relative; } .nav .burger i::before, .nav .burger i::after { content: ""; position: absolute; left: 0; }
+  .nav .burger i::before { top: -6px; } .nav .burger i::after { top: 6px; }
+  .nav.open .burger i { background: transparent; } .nav.open .burger i::before { transform: translateY(6px) rotate(45deg); } .nav.open .burger i::after { transform: translateY(-6px) rotate(-45deg); }
+  .nav.sc .bar { padding-top: calc(10px + env(safe-area-inset-top, 0px)); padding-bottom: 10px; background: rgba(12,10,32,.7); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-bottom-color: rgba(255,255,255,.08); }
+  .nav.sc .logo b { font-size: 18px; } .nav.sc .logo span { max-height: 0; opacity: 0; } .nav.sc .links { font-size: 14px; }
+  @media (max-width: 700px) {
+    .nav .bar { padding-top: calc(20px + env(safe-area-inset-top, 0px)); padding-bottom: 20px; }
+    .nav .links { display: none; }
+    .nav .burger { display: grid; }
+    .nav.open .links { display: flex; flex-direction: column; gap: 2px; position: absolute; top: calc(100% + 8px); left: 12px; right: 12px; padding: 8px; font-size: 16px;
+      background: rgba(15,12,40,.95); border: 1px solid rgba(255,255,255,.12); border-radius: 14px; -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: 0 20px 50px rgba(0,0,0,.45); }
+    .nav.open .links a { padding: 12px 14px; border-radius: 10px; opacity: 1; }
+    .nav.open .links a.on { background: rgba(255,255,255,.08); }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .nav *, .nav .bar { transition: none; } }
+
   /* Arka plan: Yıldızlı Gece Yarısı (H4) — Gece Yarısı gradyanı, 40 sn'lik renk döngüsü + parıldayan yıldızlar */
   .bg { position: fixed; inset: 0; z-index: -2; background: linear-gradient(135deg, #0F0C29, #302B63, #24243E); animation: bg-hue 40s linear infinite; }
   @keyframes bg-hue { to { filter: hue-rotate(360deg); } }
@@ -45,6 +78,19 @@
   <div class="dither" id="dither" aria-hidden="true"></div>
   <canvas id="stars" aria-hidden="true"></canvas>
 
+  <header class="nav" id="nav">
+    <div class="bar">
+      <a class="logo" href="#giris"><b>Yiğit Aslantaş</b><span>Software Developer</span></a>
+      <nav class="links" aria-label="Bölümler">
+        <a href="#hakkimda">Hakkımda</a>
+        <a href="#yetenekler">Yetenekler</a>
+        <a href="#projeler">Projeler</a>
+        <a href="#iletisim">İletişim</a>
+      </nav>
+      <button class="burger" type="button" aria-label="Menüyü aç" aria-expanded="false" aria-controls="nav"><i></i></button>
+    </div>
+  </header>
+
   <main>
     <section class="hero" id="giris">
       <h1 aria-label="Yiğit Aslantaş"><span class="ch" style="--i:0" aria-hidden="true">Y</span><span class="ch" style="--i:1" aria-hidden="true">i</span><span class="ch" style="--i:2" aria-hidden="true">ğ</span><span class="ch" style="--i:3" aria-hidden="true">i</span><span class="ch" style="--i:4" aria-hidden="true">t</span><span class="ch" style="--i:5" aria-hidden="true">&nbsp;</span><span class="ch" style="--i:6" aria-hidden="true">A</span><span class="ch" style="--i:7" aria-hidden="true">s</span><span class="ch" style="--i:8" aria-hidden="true">l</span><span class="ch" style="--i:9" aria-hidden="true">a</span><span class="ch" style="--i:10" aria-hidden="true">n</span><span class="ch" style="--i:11" aria-hidden="true">t</span><span class="ch" style="--i:12" aria-hidden="true">a</span><span class="ch" style="--i:13" aria-hidden="true">ş</span></h1>
@@ -57,6 +103,22 @@
   </main>
 
 <script>
+(function () {
+  // Menü: kaydırınca küçülme, telefonda hamburger, bulunulan bölümü işaretleme
+  var nav = document.getElementById("nav"), btn = nav.querySelector(".burger"), links = nav.querySelectorAll(".links a");
+  function onScroll() { nav.classList.toggle("sc", window.scrollY > 40); }
+  window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
+  function setOpen(o) { nav.classList.toggle("open", o); btn.setAttribute("aria-expanded", o ? "true" : "false"); btn.setAttribute("aria-label", o ? "Menüyü kapat" : "Menüyü aç"); }
+  btn.addEventListener("click", function () { setOpen(!nav.classList.contains("open")); });
+  nav.querySelectorAll("a").forEach(function (a) { a.addEventListener("click", function () { setOpen(false); }); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") setOpen(false); });
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (!e.isIntersecting) return;
+      links.forEach(function (a) { a.classList.toggle("on", a.getAttribute("href") === "#" + e.target.id); }); }); }, { rootMargin: "-40% 0px -55% 0px" });
+    document.querySelectorAll("main section[id]").forEach(function (s) { io.observe(s); });
+  }
+})();
+
 (function () {
   // gren dokusu: 128x128 rastgele gri piksel, bir kez üretilip tüm ekrana döşeniyor
   try {
