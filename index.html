@@ -177,6 +177,25 @@
     .road .seg .card { grid-column: 2 !important; }
   }
   @media (prefers-reduced-motion: reduce) { .road .card, .road .ln, .road .pt { transition: none; } }
+
+  /* ===== İletişim: Tek Cümle (C4) + alt bilgi ===== */
+  .contact { padding: 120px max(20px, 6vw) 40px; }
+  .contact .w { max-width: 1120px; margin: 0 auto; display: grid; gap: 30px; justify-items: center; text-align: center; }
+  .contact .eb { font: 500 12px "JetBrains Mono", Consolas, monospace; letter-spacing: .22em; text-transform: uppercase; color: #C4B5FD; }
+  .contact h2 { margin: 0; font: 700 clamp(44px, 9vw, 130px)/.95 "Space Grotesk", "Segoe UI", system-ui, sans-serif; letter-spacing: -.03em; color: #FFFFFF; text-wrap: balance; }
+  .contact h2 em { font-style: normal; background: linear-gradient(90deg, #C4B5FD, #22D3EE, #F0ABFC); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .contact p { margin: 0; color: #D5DCE8; font-size: 16px; line-height: 1.65; max-width: 56ch; }
+  .contact .row { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+  .contact .btn, .contact .cp { display: inline-flex; align-items: center; gap: 8px; padding: 13px 22px; border-radius: 999px; font: 600 15px "Inter", "Segoe UI", sans-serif; border: 1px solid rgba(255,255,255,.38); color: #FFFFFF; background: transparent; text-decoration: none; cursor: pointer; transition: transform .2s, background-color .2s, border-color .2s, color .2s; }
+  .contact .btn:hover, .contact .cp:hover { transform: translateY(-2px); border-color: #FFFFFF; }
+  .contact .btn.pri { background: #FFFFFF; color: #14102E; border-color: #FFFFFF; }
+  .contact .cp.ok { border-color: #4ADE80; color: #4ADE80; }
+  .contact :is(.btn, .cp):focus-visible, .foot a:focus-visible { outline: 2px solid #22D3EE; outline-offset: 3px; }
+  .contact svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .contact .mail { font: 500 14px "JetBrains Mono", Consolas, monospace; color: #A5B4CB; }
+  .foot { max-width: 1120px; margin: 90px auto 0; padding: 22px 0 max(24px, env(safe-area-inset-bottom, 0px)); border-top: 1px solid rgba(255,255,255,.14); display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap; font-size: 13px; color: #A5B4CB; }
+  .foot a { color: #E2E8F0; text-decoration: none; }
+  .foot a:hover { color: #FFFFFF; }
 </style>
 </head>
 <body>
@@ -334,6 +353,25 @@
         <div class="extra rv"><span>+ Cisco · ağ temelleri eğitimi</span><span>Diller: Türkçe, İngilizce</span></div>
       </div>
     </section>
+
+    <section class="contact" id="iletisim" aria-labelledby="iletisim-baslik">
+      <div class="w">
+        <span class="eb rv">04 — İletişim</span>
+        <h2 class="rv" id="iletisim-baslik" style="--d:80ms">Birlikte bir şey <em>yapalım.</em></h2>
+        <p class="rv" style="--d:160ms">Bir proje, bir iş fırsatı ya da sadece bir soru… Yazman yeterli, dönüş yaparım.</p>
+        <div class="row rv" style="--d:240ms">
+          <a class="btn pri" href="mailto:yigitaslantas01@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>Bana yaz</a>
+          <button class="cp" type="button" id="copyMail" data-mail="yigitaslantas01@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>E-postayı kopyala</span></button>
+          <a class="btn" href="https://www.linkedin.com/in/yi%C4%9Fit-aslanta%C5%9F-249090392/" target="_blank" rel="noopener">LinkedIn ↗</a>
+          <a class="btn" href="https://github.com/MacTwiezer" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+        <span class="mail rv" style="--d:300ms">yigitaslantas01@gmail.com</span>
+      </div>
+      <footer class="foot">
+        <span>© 2026 Yiğit Aslantaş · Bu site sıfırdan elle kodlandı.</span>
+        <a href="#giris">↑ Başa dön</a>
+      </footer>
+    </section>
   </main>
 
 <script>
@@ -355,6 +393,17 @@
     var rv = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); rv.unobserve(e.target); } }); }, { threshold: .15 });
     document.querySelectorAll("main section:not(.hero)").forEach(function (s) { rv.observe(s); });
   }
+})();
+
+(function () {
+  // İletişim: e-postayı panoya kopyala; olmazsa metni seçili bırak
+  var b = document.getElementById("copyMail"); if (!b) return;
+  var lab = b.querySelector("span"), mail = b.getAttribute("data-mail"), old = lab.textContent;
+  b.addEventListener("click", function () {
+    var ok = function () { b.classList.add("ok"); lab.textContent = "Kopyalandı ✓"; setTimeout(function () { b.classList.remove("ok"); lab.textContent = old; }, 1800); };
+    var fb = function () { lab.textContent = mail; var r = document.createRange(); r.selectNodeContents(lab); var s = getSelection(); s.removeAllRanges(); s.addRange(r); setTimeout(function () { lab.textContent = old; }, 4000); };
+    try { navigator.clipboard.writeText(mail).then(ok, fb); } catch (e) { fb(); }
+  });
 })();
 
 (function () {
