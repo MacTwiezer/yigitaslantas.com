@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="tr">
+<html lang="tr" class="no-js">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -71,6 +71,23 @@
   .dither { position: fixed; inset: 0; z-index: -2; pointer-events: none; opacity: .05; background-repeat: repeat; }
   #stars { position: fixed; inset: 0; z-index: -1; width: 100%; height: 100%; display: block; pointer-events: none; }
   @media (prefers-reduced-motion: reduce) { .bg { animation: none; } }
+
+  /* ===== Hakkımda: Etiket Bulutu (H19) ===== */
+  .about { padding: 120px max(20px, 6vw) 110px; scroll-margin-top: 0; }
+  .about .g { max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 50px; align-items: center; }
+  .about .tx { display: grid; gap: 16px; }
+  .about .eb { font: 500 12px "JetBrains Mono", Consolas, monospace; letter-spacing: .22em; text-transform: uppercase; color: #C4B5FD; }
+  .about h2 { margin: 0; font: 700 clamp(34px, 5vw, 60px)/1.05 "Space Grotesk", "Segoe UI", system-ui, sans-serif; letter-spacing: -.03em; color: #FFFFFF; text-wrap: balance; }
+  .about p { margin: 0; color: #D5DCE8; font-size: clamp(15px, 1.4vw, 18px); line-height: 1.7; max-width: 62ch; }
+  .about p b { color: #FFFFFF; font-weight: 600; }
+  .about .cloud { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px 14px; padding: 20px; margin: 0; list-style: none; }
+  .about .cloud li { font-family: "Space Grotesk", "Segoe UI", system-ui, sans-serif; font-weight: 700; padding: 4px 10px; border-radius: 10px; transition: transform .25s, background-color .25s; animation: bob 5s ease-in-out infinite; animation-delay: calc(var(--i) * -.4s); cursor: default; }
+  .about .cloud li:hover { transform: scale(1.12); background: rgba(255,255,255,.1); }
+  @keyframes bob { 50% { translate: 0 -6px; } }
+  .rv { opacity: 0; transform: translateY(20px); transition: opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1); transition-delay: var(--d, 0ms); }
+  .in .rv, .no-js .rv { opacity: 1; transform: none; }
+  @media (max-width: 760px) { .about .g { grid-template-columns: 1fr; gap: 28px; } }
+  @media (prefers-reduced-motion: reduce) { .about .cloud li { animation: none; } .rv { opacity: 1; transform: none; transition: none; } }
 </style>
 </head>
 <body>
@@ -100,6 +117,38 @@
         <a class="btn sec" href="#iletisim">İletişim</a>
       </div>
     </section>
+
+    <section class="about" id="hakkimda" aria-labelledby="hakkimda-baslik">
+      <div class="g">
+        <div class="tx">
+          <span class="eb rv">01 — Hakkımda</span>
+          <h2 class="rv" id="hakkimda-baslik" style="--d:80ms">Çalıştığım teknolojiler.</h2>
+          <p class="rv" style="--d:160ms">Merhaba, ben Yiğit. Bilgisayar Programcılığı mezunuyum ve <b>BCC Teknoloji'de Yazılım Geliştirme Uzmanı</b> olarak çalışıyorum. Kurumsal iş ve kayıt takip uygulaması <b>OpsFlow</b>'u geliştirip canlıya aldım; şimdi müşteri taleplerine göre yeni özelliklerini ve bakımını yürütüyorum. <b>Nexora Horizon</b>'un yapay zekâ destekli müşteri asistanında bilgi bankasını yönetip yanıt doğruluğunu iyileştiriyorum.</p>
+          <p class="rv" style="--d:240ms">PHP ve Laravel, C# ve .NET, JavaScript ve TypeScript; MySQL/MariaDB, SQL Server ve PostgreSQL ile çalışıyorum. Slack ve e-posta bildirim entegrasyonları, arama, yetkilendirme ve güvenlik kontrollerinde deneyimim var. Git, regresyon testleri ve dokümantasyon günlük işimin parçası.</p>
+        </div>
+        <ul class="cloud rv" style="--d:200ms" aria-label="Teknolojiler">
+          <li style="--i:0;font-size:40px;color:#FFFFFF">PHP</li>
+          <li style="--i:1;font-size:30px;color:#C4B5FD">MySQL</li>
+          <li style="--i:2;font-size:32px;color:#FDE68A">JavaScript</li>
+          <li style="--i:3;font-size:28px;color:#F0ABFC">Laravel</li>
+          <li style="--i:4;font-size:26px;color:#22D3EE">SQL Server</li>
+          <li style="--i:5;font-size:24px;color:#A5B4CB">C#</li>
+          <li style="--i:6;font-size:22px;color:#C4B5FD">.NET</li>
+          <li style="--i:7;font-size:24px;color:#F0ABFC">Slack API</li>
+          <li style="--i:8;font-size:30px;color:#FFFFFF">Git</li>
+          <li style="--i:9;font-size:22px;color:#93C5FD">TypeScript</li>
+          <li style="--i:10;font-size:20px;color:#A5B4CB">Java</li>
+          <li style="--i:11;font-size:22px;color:#FDE68A">Python</li>
+          <li style="--i:12;font-size:26px;color:#86EFAC">REST API</li>
+          <li style="--i:13;font-size:20px;color:#C4B5FD">Apache</li>
+          <li style="--i:14;font-size:20px;color:#A5B4CB">Docker</li>
+          <li style="--i:15;font-size:18px;color:#93C5FD">Flutter</li>
+          <li style="--i:16;font-size:20px;color:#A5B4CB">MariaDB</li>
+          <li style="--i:17;font-size:18px;color:#F0ABFC">C/C++</li>
+          <li style="--i:18;font-size:18px;color:#86EFAC">PostgreSQL</li>
+        </ul>
+      </div>
+    </section>
   </main>
 
 <script>
@@ -116,6 +165,10 @@
     var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (!e.isIntersecting) return;
       links.forEach(function (a) { a.classList.toggle("on", a.getAttribute("href") === "#" + e.target.id); }); }); }, { rootMargin: "-40% 0px -55% 0px" });
     document.querySelectorAll("main section[id]").forEach(function (s) { io.observe(s); });
+    // bölümler ekrana girince içerikleri yumuşakça belirsin (JS yoksa no-js sınıfı içeriği hep görünür tutar)
+    document.documentElement.classList.remove("no-js");
+    var rv = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); rv.unobserve(e.target); } }); }, { threshold: .15 });
+    document.querySelectorAll("main section:not(.hero)").forEach(function (s) { rv.observe(s); });
   }
 })();
 
