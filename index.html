@@ -13,15 +13,29 @@
   /* Arka plan: Yıldızlı Gece Yarısı (H4) — Gece Yarısı gradyanı, 40 sn'lik renk döngüsü + parıldayan yıldızlar */
   .bg { position: fixed; inset: 0; z-index: -2; background: linear-gradient(135deg, #0F0C29, #302B63, #24243E); animation: bg-hue 40s linear infinite; }
   @keyframes bg-hue { to { filter: hue-rotate(360deg); } }
+  /* Koyu gradyanlarda oluşan ince çizgi/bant görüntüsünü (banding) kırmak için çok hafif, sabit bir gren katmanı */
+  .dither { position: fixed; inset: 0; z-index: -2; pointer-events: none; opacity: .05; background-repeat: repeat; }
   #stars { position: fixed; inset: 0; z-index: -1; width: 100%; height: 100%; display: block; pointer-events: none; }
   @media (prefers-reduced-motion: reduce) { .bg { animation: none; } }
 </style>
 </head>
 <body>
   <div class="bg" aria-hidden="true"></div>
+  <div class="dither" id="dither" aria-hidden="true"></div>
   <canvas id="stars" aria-hidden="true"></canvas>
 
 <script>
+(function () {
+  // gren dokusu: 128x128 rastgele gri piksel, bir kez üretilip tüm ekrana döşeniyor
+  try {
+    var n = document.createElement("canvas"); n.width = n.height = 128;
+    var o = n.getContext("2d"), im = o.createImageData(128, 128), d = im.data;
+    for (var i = 0; i < d.length; i += 4) { var v = Math.random() * 255; d[i] = d[i + 1] = d[i + 2] = v; d[i + 3] = 255; }
+    o.putImageData(im, 0, 0);
+    document.getElementById("dither").style.backgroundImage = "url(" + n.toDataURL() + ")";
+  } catch (e) {}
+})();
+
 (function () {
   var cv = document.getElementById("stars"), x = cv.getContext("2d"), stars = [], W = 0, H = 0;
   var dpr = Math.min(2, window.devicePixelRatio || 1);
