@@ -2,6 +2,10 @@
 <html lang="tr" class="no-js">
 <head>
 <meta charset="utf-8">
+<script>
+  // Tarayıcı sayfanın eski http kopyasını açarsa güvenli adrese geçir (sunucu zaten 301 ile yönlendiriyor)
+  if (location.protocol === "http:" && location.hostname.slice(-17) === "yigitaslantas.com") location.replace("https:" + location.href.slice(5));
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Yiğit Aslantaş</title>
 <meta name="description" content="Yiğit Aslantaş — BCC Teknoloji'de Yazılım Geliştirme Uzmanı. PHP, MySQL, SQL Server ve JavaScript ile kurumsal web uygulamaları geliştiriyor.">
