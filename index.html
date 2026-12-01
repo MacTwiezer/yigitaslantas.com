@@ -88,6 +88,58 @@
   .in .rv, .no-js .rv { opacity: 1; transform: none; }
   @media (max-width: 760px) { .about .g { grid-template-columns: 1fr; gap: 28px; } }
   @media (prefers-reduced-motion: reduce) { .about .cloud li { animation: none; } .rv { opacity: 1; transform: none; transition: none; } }
+
+  /* ===== Projeler: Akordeon Liste (P8) ===== */
+  .projects { padding: 110px max(20px, 6vw) 120px; }
+  .projects .w { max-width: 1120px; margin: 0 auto; }
+  .projects .hd { display: grid; gap: 14px; margin-bottom: 40px; }
+  .projects .eb { font: 500 12px "JetBrains Mono", Consolas, monospace; letter-spacing: .22em; text-transform: uppercase; color: #C4B5FD; }
+  .projects h2 { margin: 0; font: 700 clamp(34px, 5vw, 60px)/1.05 "Space Grotesk", "Segoe UI", system-ui, sans-serif; letter-spacing: -.03em; color: #FFFFFF; }
+  .projects .hd p, .projects .bd p { margin: 0; color: #D5DCE8; font-size: 15px; line-height: 1.65; }
+  .projects details { border-top: 1px solid rgba(255,255,255,.18); } .projects details:last-child { border-bottom: 1px solid rgba(255,255,255,.18); }
+  .projects summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 70px minmax(0, 1fr) auto auto; gap: 20px; align-items: center; padding: 26px 0; color: #FFFFFF; }
+  .projects summary::-webkit-details-marker { display: none; }
+  .projects summary:focus-visible { outline: 2px solid #22D3EE; outline-offset: 4px; border-radius: 6px; }
+  .projects summary i { font: 500 13px "JetBrains Mono", Consolas, monospace; font-style: normal; color: #A78BFA; }
+  .projects summary b { font: 700 clamp(26px, 4vw, 52px)/1 "Space Grotesk", "Segoe UI", system-ui, sans-serif; letter-spacing: -.03em; transition: color .2s; }
+  .projects summary:hover b { color: #C4B5FD; }
+  .projects summary::after { content: "+"; font: 300 34px/1 "Inter", sans-serif; transition: transform .3s; }
+  .projects details[open] summary::after { transform: rotate(45deg); }
+  .projects .bd { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 30px; padding: 0 0 32px 90px; }
+  .projects .info { display: grid; gap: 14px; align-content: start; }
+  .projects .meta { display: flex; flex-wrap: wrap; gap: 8px 14px; font: 500 12px "JetBrains Mono", Consolas, monospace; color: #A5B4CB; letter-spacing: .04em; }
+  .projects .st { display: inline-flex; align-items: center; gap: 7px; padding: 4px 10px; border-radius: 999px; font-weight: 600; font-size: 12px; white-space: nowrap; }
+  .projects .st::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+  .projects .st.live { color: #4ADE80; background: rgba(74,222,128,.12); } .projects .st.dev { color: #FACC15; background: rgba(250,204,21,.12); } .projects .st.done { color: #93C5FD; background: rgba(147,197,253,.12); }
+  .projects ul.pts { margin: 0; padding-left: 18px; display: grid; gap: 6px; color: #D5DCE8; font-size: 14px; line-height: 1.55; }
+  .projects .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+  .projects .tags li { padding: 4px 10px; border-radius: 999px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.12); font: 500 12px "JetBrains Mono", Consolas, monospace; color: #E2E8F0; }
+  .projects .lk { font-weight: 600; font-size: 14px; }
+  .projects .lk a { color: #FFFFFF; text-decoration: none; border-bottom: 1px solid rgba(255,255,255,.4); padding-bottom: 1px; }
+  .projects .lk a:hover { border-color: #FFFFFF; }
+  .projects .lk a:focus-visible { outline: 2px solid #22D3EE; outline-offset: 3px; }
+  .projects .lk span { color: #A5B4CB; font-weight: 500; }
+  /* temsili ekran çizimleri (gerçek ekran görüntüleri gelene kadar) */
+  .cv { position: relative; aspect-ratio: 16 / 10; border-radius: 14px; overflow: hidden; border: 1px solid rgba(255,255,255,.14); }
+  .cv .ui { position: absolute; inset: 9% 7% 0; border-radius: 10px 10px 0 0; background: rgba(255,255,255,.92); box-shadow: 0 -10px 40px rgba(0,0,0,.25); display: grid; overflow: hidden; }
+  .cv.ops { background: linear-gradient(135deg, #0E7490, #1E3A8A); } .cv.ops .ui { grid-template-columns: 22% 1fr; }
+  .cv.ops .sb { background: #0F172A; display: grid; align-content: start; gap: 7%; padding: 14% 12%; }
+  .cv.ops .sb i { height: 6px; border-radius: 3px; background: rgba(255,255,255,.35); } .cv.ops .sb i:first-child { background: #22D3EE; width: 70%; }
+  .cv.ops .mn { padding: 8% 7%; display: grid; align-content: start; gap: 8%; }
+  .cv.ops .rw { display: grid; grid-template-columns: 1fr 1.6fr .8fr; gap: 6%; align-items: center; }
+  .cv.ops .rw i { height: 6px; border-radius: 3px; background: #CBD5E1; } .cv.ops .rw b { height: 10px; border-radius: 5px; background: #4ADE80; } .cv.ops .rw:nth-child(3n) b { background: #FACC15; } .cv.ops .rw:first-child i { background: #64748B; }
+  .cv.nex { background: linear-gradient(135deg, #6D28D9, #DB2777); } .cv.nex .ui { align-content: start; gap: 6%; padding: 8%; background: rgba(15,12,35,.92); }
+  .cv.nex .bb { justify-self: start; max-width: 70%; padding: 5% 7%; border-radius: 12px 12px 12px 3px; background: rgba(255,255,255,.12); display: grid; gap: 4px; } .cv.nex .bb i { display: block; height: 5px; border-radius: 3px; background: rgba(255,255,255,.55); } .cv.nex .bb i + i { width: 70%; }
+  .cv.nex .bb.me { justify-self: end; background: linear-gradient(135deg, #A78BFA, #F472B6); border-radius: 12px 12px 3px 12px; }
+  .cv.nex .lg { position: absolute; right: 6%; top: 2.5%; font: 700 9px "JetBrains Mono", monospace; padding: 2px 6px; border-radius: 4px; background: rgba(255,255,255,.22); color: #FFFFFF; }
+  .cv.fb { background: linear-gradient(135deg, #B45309, #F59E0B); } .cv.fb .ui { padding: 8% 10%; align-content: start; gap: 7%; }
+  .cv.fb .stars { color: #F59E0B; font-size: clamp(12px, 1.6vw, 18px); letter-spacing: 2px; }
+  .cv.fb .fld { height: 12px; border-radius: 4px; border: 1.5px solid #CBD5E1; } .cv.fb .fld.tall { height: 34px; } .cv.fb .btn2 { width: 36%; height: 12px; border-radius: 6px; background: #B45309; }
+  @media (max-width: 800px) {
+    .projects summary { grid-template-columns: 34px minmax(0, 1fr) auto; gap: 12px; } .projects summary .st { display: none; }
+    .projects .bd { grid-template-columns: 1fr; padding-left: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) { .projects summary::after, .projects summary b { transition: none; } }
 </style>
 </head>
 <body>
@@ -100,8 +152,8 @@
       <a class="logo" href="#giris"><b>Yiğit Aslantaş</b><span>Software Developer</span></a>
       <nav class="links" aria-label="Bölümler">
         <a href="#hakkimda">Hakkımda</a>
-        <a href="#yetenekler">Yetenekler</a>
         <a href="#projeler">Projeler</a>
+        <a href="#deneyim">Deneyim</a>
         <a href="#iletisim">İletişim</a>
       </nav>
       <button class="burger" type="button" aria-label="Menüyü aç" aria-expanded="false" aria-controls="nav"><i></i></button>
@@ -147,6 +199,69 @@
           <li style="--i:17;font-size:18px;color:#F0ABFC">C/C++</li>
           <li style="--i:18;font-size:18px;color:#86EFAC">PostgreSQL</li>
         </ul>
+      </div>
+    </section>
+
+    <section class="projects" id="projeler" aria-labelledby="projeler-baslik">
+      <div class="w">
+        <div class="hd">
+          <span class="eb rv">02 — Projeler</span>
+          <h2 class="rv" id="projeler-baslik" style="--d:80ms">Seçili işler.</h2>
+          <p class="rv" style="--d:160ms">Ayrıntı için bir projeye tıkla.</p>
+        </div>
+        <div class="rv" style="--d:200ms">
+          <details open>
+            <summary><i>01</i><b>OpsFlow</b><span class="st live">Canlıda</span></summary>
+            <div class="bd">
+              <div class="cv ops" role="img" aria-label="OpsFlow için temsili ekran çizimi"><div class="ui"><div class="sb"><i></i><i></i><i></i><i></i><i></i></div><div class="mn"><div class="rw"><i></i><i></i><i></i></div><div class="rw"><i></i><i></i><b></b></div><div class="rw"><i></i><i></i><b></b></div><div class="rw"><i></i><i></i><b></b></div><div class="rw"><i></i><i></i><b></b></div></div></div></div>
+              <div class="info">
+                <div class="meta"><span>Temmuz 2026 – devam ediyor</span><span>BCC Teknoloji</span></div>
+                <p>Ekip, kayıt ve iş takibi için kurumsal web uygulaması. Arayüzden veritabanına kadar geliştirip Eylül 2026'da canlıya aldım; şimdi müşteri taleplerine göre yeni özellikler ve bakım.</p>
+                <ul class="pts">
+                  <li>Arayüzden veritabanı katmanına kadar uçtan uca geliştirme</li>
+                  <li>Gelişmiş arama, Slack ve e-posta bildirim entegrasyonları</li>
+                  <li>Her sürümde regresyon testi, Git ile sürüm kontrolü ve teknik dokümantasyon</li>
+                </ul>
+                <ul class="tags" aria-label="Teknolojiler"><li>PHP 7.3</li><li>MySQL</li><li>JavaScript</li><li>Apache</li><li>Slack API</li></ul>
+                <div class="lk"><span>Şirket içi proje · kod paylaşılamıyor</span></div>
+              </div>
+            </div>
+          </details>
+          <details>
+            <summary><i>02</i><b>Nexora Horizon</b><span class="st dev">Geliştiriliyor</span></summary>
+            <div class="bd">
+              <div class="cv nex" role="img" aria-label="Nexora Horizon için temsili ekran çizimi"><span class="lg">5 DİL</span><div class="ui"><div class="bb"><i></i><i></i></div><div class="bb me"><i></i></div><div class="bb"><i></i><i></i></div><div class="bb me"><i></i><i></i></div></div></div>
+              <div class="info">
+                <div class="meta"><span>Temmuz 2026 – devam ediyor</span><span>BCC Teknoloji</span></div>
+                <p>Kurumsal web sitesi ve 5 dilde çalışan yapay zekâ müşteri asistanı. Bilgi bankasını yönetiyor, yanıt doğruluğunu canlı veriler üzerinden test edip iyileştiriyorum.</p>
+                <ul class="pts">
+                  <li>5 dilde çalışan soru-cevap sistemi ve bilgi bankası</li>
+                  <li>Rol tabanlı yönetim paneli</li>
+                  <li>Yanıt doğruluğu ölçümü, analizi ve panel kullanım dokümantasyonu</li>
+                </ul>
+                <ul class="tags" aria-label="Teknolojiler"><li>PHP</li><li>JavaScript</li><li>SQL Server</li><li>Yapay zekâ</li></ul>
+                <div class="lk"><span>Şirket içi proje · kod paylaşılamıyor</span></div>
+              </div>
+            </div>
+          </details>
+          <details>
+            <summary><i>03</i><b>FeedbackApp</b><span class="st done">Tamamlandı</span></summary>
+            <div class="bd">
+              <div class="cv fb" role="img" aria-label="FeedbackApp için temsili ekran çizimi"><div class="ui"><span class="stars">★★★★☆</span><div class="fld"></div><div class="fld tall"></div><div class="btn2"></div></div></div>
+              <div class="info">
+                <div class="meta"><span>Şubat 2026 – Mayıs 2026</span><span>Kişisel proje</span></div>
+                <p>Kullanıcıların güvenli giriş yapıp geri bildirim bıraktığı, yöneticilerin bunları panelden takip ettiği PHP ve MySQL tabanlı web uygulaması.</p>
+                <ul class="pts">
+                  <li>Güvenli kullanıcı girişi ve geri bildirim oluşturma</li>
+                  <li>Kayıtları listeleme, inceleme ve takip eden yönetim paneli</li>
+                  <li>Kullanıcı ve yönetici iş akışları, veritabanı entegrasyonu</li>
+                </ul>
+                <ul class="tags" aria-label="Teknolojiler"><li>PHP</li><li>MySQL</li><li>Apache</li><li>XAMPP</li></ul>
+                <div class="lk"><a href="https://github.com/MacTwiezer/Feedback_App-Geri_Bildirim_Uygulamasi" target="_blank" rel="noopener">GitHub'da incele ↗</a></div>
+              </div>
+            </div>
+          </details>
+        </div>
       </div>
     </section>
   </main>
